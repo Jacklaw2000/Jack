@@ -26,6 +26,11 @@
             margin: 0 auto;
         }
 
+        .password-gate {
+            width: min(100%, 420px);
+            margin: 10vh auto 0;
+        }
+
         h1 {
             margin: 0 0 20px;
             text-align: center;
@@ -105,69 +110,6 @@
             margin: 0;
         }
 
-        .exercise-heading {
-            margin: 22px 0 14px;
-        }
-
-        .photo-placeholder {
-            display: grid;
-            min-height: 190px;
-            margin-bottom: 20px;
-            place-items: center;
-            border: 2px dashed #b8c3cf;
-            border-radius: 8px;
-            color: #586779;
-            background: linear-gradient(135deg, #f1f4f7, #e6ebf0);
-            text-align: center;
-        }
-
-        .photo-placeholder span {
-            padding: 16px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0 14px;
-        }
-
-        fieldset {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 0 0 18px;
-            padding: 0;
-            border: 0;
-        }
-
-        legend {
-            margin-bottom: 10px;
-        }
-
-        .progress-option {
-            display: flex;
-            flex: 1 1 120px;
-            align-items: center;
-            gap: 8px;
-            min-height: 48px;
-            padding: 8px 10px;
-            border: 1px solid #cbd3dc;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .progress-option input {
-            width: 18px;
-            min-height: 18px;
-            margin: 0;
-            accent-color: #1456a0;
-        }
-
-        .progress-symbol {
-            font-size: 22px;
-            line-height: 1;
-        }
-
         .calendar-toolbar {
             display: flex;
             align-items: center;
@@ -217,8 +159,30 @@
 
         .exercise-filter-option input {
             width: 18px;
+            height: 18px;
             min-height: 18px;
             margin: 0;
+            padding: 0;
+            appearance: auto;
+            border-radius: 0;
+            accent-color: #1456a0;
+        }
+
+        .calendar-exercise-toggle {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .calendar-exercise-toggle input {
+            width: 18px;
+            height: 18px;
+            min-height: 18px;
+            margin: 0;
+            padding: 0;
+            appearance: auto;
+            border-radius: 0;
             accent-color: #1456a0;
         }
 
@@ -240,7 +204,7 @@
             width: 100%;
             min-width: 900px;
             border-collapse: collapse;
-            table-layout: fixed;
+            table-layout: auto;
         }
 
         .calendar-table th,
@@ -258,7 +222,7 @@
             text-align: center;
         }
 
-        .calendar-table thead th:first-child,
+        .calendar-table thead tr:first-child th:first-child,
         .calendar-table tbody th {
             position: sticky;
             left: 0;
@@ -269,8 +233,22 @@
             z-index: 1;
         }
 
-        .calendar-table thead th:first-child {
+        .calendar-table thead tr:first-child th:first-child {
             z-index: 2;
+        }
+
+        .calendar-exercise-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .calendar-show-all {
+            width: 100%;
+            min-height: 30px;
+            padding: 4px 6px;
+            font-size: 0.75rem;
         }
 
         .calendar-table tbody th {
@@ -308,6 +286,54 @@
         .calendar-cell:hover {
             color: #1f2937;
             background: #f0f6ff;
+        }
+
+        .calendar-table td.calendar-editing-cell {
+            position: relative;
+            z-index: 3;
+            min-width: 120px;
+            background: #fff;
+        }
+
+        .calendar-inline-editor {
+            display: grid;
+            min-width: 108px;
+            gap: 5px;
+            padding: 4px;
+        }
+
+        .calendar-inline-editor input,
+        .calendar-inline-editor select {
+            min-height: 34px;
+            padding: 4px 6px;
+            font-size: 0.8rem;
+        }
+
+        .calendar-unit {
+            color: #586779;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .calendar-edit-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .calendar-edit-actions button {
+            flex: 1;
+            min-height: 30px;
+            padding: 3px 5px;
+            font-size: 0.75rem;
+        }
+
+        .calendar-edit-cancel {
+            border-color: #697789;
+            background: #697789;
+        }
+
+        .calendar-edit-cancel:hover {
+            background: #4d5968;
         }
 
         .calendar-entry {
@@ -355,11 +381,6 @@
                 padding: 17px;
             }
 
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
             .add-exercise {
                 grid-template-columns: 1fr;
             }
@@ -386,7 +407,20 @@
     </style>
 </head>
 <body>
-    <main>
+    <section id="password-gate" class="panel password-gate" aria-labelledby="password-gate-heading">
+        <h1 id="password-gate-heading">Exercise Log</h1>
+        <form id="password-form">
+            <div class="field">
+                <label for="page-password">Page password</label>
+                <input id="page-password" type="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit">Unlock</button>
+            <p id="password-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="empty-message"></p>
+    </section>
+
+    <main id="exercise-app" hidden>
         <h1>Exercise Log</h1>
 
         <section class="panel" aria-labelledby="log-heading">
@@ -401,7 +435,6 @@
                 <div class="exercise-filter-content">
                     <p class="empty-message">Choose which exercises to show in the calendar.</p>
                     <div id="exercise-filter-options" class="exercise-filter-options"></div>
-                    <button id="show-all-exercises" type="button">Show all exercises</button>
                 </div>
             </details>
             <p class="empty-message">Exercises are listed down the left. Select a date cell to choose that exercise and date for an entry.</p>
@@ -429,57 +462,14 @@
             </form>
         </section>
 
-        <section class="panel" aria-labelledby="selected-exercise-name">
-            <div id="photo-placeholder" class="photo-placeholder" role="img">
-                <span>Exercise photo not added yet</span>
-            </div>
-            <h2 id="selected-exercise-name" class="exercise-heading"></h2>
-
-            <form id="entry-form">
-                <div class="form-grid">
-                    <div class="field">
-                        <label for="entry-date">Date</label>
-                        <input id="entry-date" name="date" type="date" required>
-                    </div>
-                    <div class="field">
-                        <label for="entry-weight">Weight</label>
-                        <input id="entry-weight" name="weight" type="number" min="0" step="any" inputmode="decimal" required>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="weight-unit">Unit</label>
-                    <select id="weight-unit" name="unit">
-                        <option value="kg">kg</option>
-                        <option value="lb">lb</option>
-                    </select>
-                </div>
-                <fieldset>
-                    <legend>Compared with last time</legend>
-                    <label class="progress-option">
-                        <input type="radio" name="trend" value="increase" required>
-                        <span class="progress-symbol" aria-hidden="true">↑</span>
-                        <span>Increase</span>
-                    </label>
-                    <label class="progress-option">
-                        <input type="radio" name="trend" value="stay" required>
-                        <span class="progress-symbol" aria-hidden="true">—</span>
-                        <span>Stay</span>
-                    </label>
-                    <label class="progress-option">
-                        <input type="radio" name="trend" value="decrease" required>
-                        <span class="progress-symbol" aria-hidden="true">↓</span>
-                        <span>Decrease</span>
-                    </label>
-                </fieldset>
-                <button type="submit">Save entry</button>
-            </form>
-        </section>
-
         <p id="status" role="status" aria-live="polite"></p>
     </main>
 
     <script>
+        const PAGE_PASSWORD = "8008";
+        const GATE_SESSION_KEY = "exercise-page-unlocked";
         const STORAGE_KEY = "exercise-log-v1";
+        const DEFAULT_WEIGHT_UNIT = "kg";
         const STARTER_EXERCISES = [
             { id: "barbell-squat", name: "Barbell Squat" },
             { id: "bench-press", name: "Bench Press" },
@@ -502,23 +492,58 @@
         };
         const status = document.getElementById("status");
         const exerciseSelect = document.getElementById("exercise-select");
-        const entryForm = document.getElementById("entry-form");
-        const entryDate = document.getElementById("entry-date");
-        const entryWeight = document.getElementById("entry-weight");
-        const weightUnit = document.getElementById("weight-unit");
-        const photoPlaceholder = document.getElementById("photo-placeholder");
         const exerciseFilterOptions = document.getElementById("exercise-filter-options");
         const exerciseFilterCount = document.getElementById("exercise-filter-count");
         const filterEmpty = document.getElementById("filter-empty");
         const calendarHeader = document.getElementById("calendar-header");
         const calendarRows = document.getElementById("calendar-rows");
         const weekLabel = document.getElementById("week-label");
+        const passwordGate = document.getElementById("password-gate");
+        const exerciseApp = document.getElementById("exercise-app");
+        const passwordForm = document.getElementById("password-form");
+        const passwordInput = document.getElementById("page-password");
+        const passwordMessage = document.getElementById("password-message");
         let persistenceAvailable = true;
 
         function setStatus(message, state) {
             status.textContent = message;
             status.dataset.state = state || "";
         }
+
+        function unlockExercisePage() {
+            passwordGate.hidden = true;
+            exerciseApp.hidden = false;
+        }
+
+        try {
+            if (sessionStorage.getItem(GATE_SESSION_KEY) === "unlocked") {
+                unlockExercisePage();
+            }
+        } catch (error) {
+            passwordMessage.textContent = "This browser cannot remember the unlocked session. Enter the password to continue.";
+        }
+
+        passwordForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (passwordInput.value !== PAGE_PASSWORD) {
+                passwordInput.value = "";
+                passwordMessage.textContent = "Incorrect password. Please try again.";
+                passwordInput.focus();
+                return;
+            }
+
+            let sessionSaved = true;
+            try {
+                sessionStorage.setItem(GATE_SESSION_KEY, "unlocked");
+            } catch (error) {
+                sessionSaved = false;
+            }
+            passwordInput.value = "";
+            unlockExercisePage();
+            if (!sessionSaved) {
+                setStatus("Page unlocked, but this browser will ask for the password again after you reload.", "error");
+            }
+        });
 
         function isValidData(value) {
             if (!value || value.version !== 1 ||
@@ -537,12 +562,15 @@
             }
 
             return value.entries.every(function (entry) {
+                const hasWeight = entry && Number.isFinite(entry.weight) && entry.weight >= 0;
+                const hasTrend = entry && Object.prototype.hasOwnProperty.call(TRENDS, entry.trend);
                 return entry && typeof entry.id === "string" &&
                     exerciseIds.has(entry.exerciseId) &&
                     /^\d{4}-\d{2}-\d{2}$/.test(entry.date) &&
-                    Number.isFinite(entry.weight) && entry.weight >= 0 &&
                     (entry.unit === "kg" || entry.unit === "lb") &&
-                    Object.prototype.hasOwnProperty.call(TRENDS, entry.trend) &&
+                    (entry.weight === null || hasWeight) &&
+                    (entry.trend === null || hasTrend) &&
+                    (entry.weight !== null || entry.trend !== null) &&
                     Number.isFinite(entry.createdAt);
             });
         }
@@ -633,6 +661,7 @@
         }
 
         let displayedWeekStart = startOfWeek(parseLocalDate(localDateString()));
+        let editingEntry = null;
 
         function announceSaved(action) {
             if (saveData()) {
@@ -663,6 +692,77 @@
             updateExerciseFilterCount();
         }
 
+        function createCalendarEditor(entry, exercise, dateKey, field) {
+            const form = document.createElement("form");
+            form.className = "calendar-inline-editor";
+            form.dataset.entryId = entry ? entry.id : "";
+            form.dataset.exerciseId = exercise.id;
+            form.dataset.date = dateKey;
+            form.dataset.field = field;
+
+            let control;
+            if (field === "weight") {
+                control = document.createElement("input");
+                control.type = "number";
+                control.min = "0";
+                control.step = "any";
+                control.required = true;
+                control.value = entry && entry.weight !== null ? entry.weight : "";
+                control.setAttribute("aria-label", "Weight for " + exercise.name + " on " + dateKey);
+
+                if (!entry || entry.weight === null) {
+                    const unit = document.createElement("select");
+                    unit.dataset.role = "unit";
+                    unit.setAttribute("aria-label", "Unit for weight for " + exercise.name + " on " + dateKey);
+                    ["kg", "lb"].forEach(function (unitName) {
+                        const option = document.createElement("option");
+                        option.value = unitName;
+                        option.textContent = unitName;
+                        unit.appendChild(option);
+                    });
+                    unit.value = entry ? entry.unit : DEFAULT_WEIGHT_UNIT;
+                    form.append(control, unit);
+                } else {
+                    const unit = document.createElement("span");
+                    unit.className = "calendar-unit";
+                    unit.textContent = entry.unit;
+                    form.append(control, unit);
+                }
+            } else {
+                control = document.createElement("select");
+                control.required = true;
+                control.setAttribute("aria-label", "Progress for " + exercise.name + " on " + dateKey);
+                const placeholder = document.createElement("option");
+                placeholder.value = "";
+                placeholder.textContent = "Choose";
+                control.appendChild(placeholder);
+                Object.keys(TRENDS).forEach(function (trend) {
+                    const option = document.createElement("option");
+                    option.value = trend;
+                    option.textContent = TRENDS[trend];
+                    control.appendChild(option);
+                });
+                control.value = entry && entry.trend !== null ? entry.trend : "";
+                form.appendChild(control);
+            }
+
+            const actions = document.createElement("div");
+            actions.className = "calendar-edit-actions";
+            const saveButton = document.createElement("button");
+            saveButton.type = "submit";
+            saveButton.textContent = "Save";
+            saveButton.setAttribute("aria-label", "Save " + field + " for " + exercise.name + " on " + dateKey);
+            const cancelButton = document.createElement("button");
+            cancelButton.type = "button";
+            cancelButton.className = "calendar-edit-cancel";
+            cancelButton.dataset.action = "cancel-inline-edit";
+            cancelButton.textContent = "Cancel";
+            cancelButton.setAttribute("aria-label", "Cancel editing " + field + " for " + exercise.name + " on " + dateKey);
+            actions.append(saveButton, cancelButton);
+            form.appendChild(actions);
+            return form;
+        }
+
         function renderCalendar() {
             const dates = [];
             for (let dayOffset = 0; dayOffset < 7; dayOffset += 1) {
@@ -676,7 +776,18 @@
             const exerciseHeader = document.createElement("th");
             exerciseHeader.scope = "col";
             exerciseHeader.rowSpan = 2;
-            exerciseHeader.textContent = "Exercise";
+            const exerciseHeading = document.createElement("div");
+            exerciseHeading.className = "calendar-exercise-heading";
+            const exerciseHeadingLabel = document.createElement("span");
+            exerciseHeadingLabel.textContent = "Exercise";
+            const showAllButton = document.createElement("button");
+            showAllButton.type = "button";
+            showAllButton.className = "calendar-show-all";
+            showAllButton.dataset.action = "show-all-exercises";
+            showAllButton.setAttribute("aria-label", "Show all exercises");
+            showAllButton.textContent = "Show all";
+            exerciseHeading.append(exerciseHeadingLabel, showAllButton);
+            exerciseHeader.appendChild(exerciseHeading);
             headerRow.appendChild(exerciseHeader);
 
             dates.forEach(function (date) {
@@ -718,7 +829,17 @@
                 }
                 const exerciseCell = document.createElement("th");
                 exerciseCell.scope = "row";
-                exerciseCell.textContent = exercise.name;
+                const exerciseToggle = document.createElement("input");
+                exerciseToggle.type = "checkbox";
+                exerciseToggle.checked = visibleExerciseIds.has(exercise.id);
+                exerciseToggle.dataset.exerciseId = exercise.id;
+                exerciseToggle.setAttribute("aria-label", "Show " + exercise.name + " in the calendar");
+                const exerciseName = document.createElement("span");
+                exerciseName.textContent = exercise.name;
+                const exerciseLabel = document.createElement("label");
+                exerciseLabel.className = "calendar-exercise-toggle";
+                exerciseLabel.append(exerciseToggle, exerciseName);
+                exerciseCell.appendChild(exerciseLabel);
                 row.appendChild(exerciseCell);
 
                 dates.forEach(function (date) {
@@ -731,40 +852,67 @@
 
                     ["weight", "progress"].forEach(function (part) {
                         const cell = document.createElement("td");
-                        const button = document.createElement("button");
-                        button.type = "button";
-                        button.className = "calendar-cell";
-                        button.dataset.exerciseId = exercise.id;
-                        button.dataset.date = dateKey;
-                        button.setAttribute("aria-label", entries.length === 0
-                            ? "Add an entry for " + exercise.name + " on " + dateKey + " (" + part + ")"
-                            : exercise.name + " on " + dateKey + ", " +
-                                entries.map(function (entry) {
-                                    return entry.weight + " " + entry.unit + ", " + TRENDS[entry.trend];
-                                }).join("; ") + ". Select to add another entry.");
+                        const editingBlankCell = editingEntry && !editingEntry.entryId &&
+                            editingEntry.exerciseId === exercise.id &&
+                            editingEntry.date === dateKey &&
+                            editingEntry.field === part;
 
-                        if (entries.length === 0) {
-                            if (part === "weight") {
-                                const emptyMark = document.createElement("span");
-                                emptyMark.className = "empty-cell";
-                                emptyMark.setAttribute("aria-hidden", "true");
-                                emptyMark.textContent = "+";
-                                button.appendChild(emptyMark);
-                            }
+                        if (editingBlankCell) {
+                            cell.classList.add("calendar-editing-cell");
+                            cell.appendChild(createCalendarEditor(null, exercise, dateKey, part));
+                        } else if (entries.length === 0) {
+                            const button = document.createElement("button");
+                            button.type = "button";
+                            button.className = "calendar-cell";
+                            button.dataset.exerciseId = exercise.id;
+                            button.dataset.date = dateKey;
+                            button.dataset.field = part;
+                            button.setAttribute("aria-label", "Add " + part + " for " + exercise.name + " on " + dateKey);
+                            const emptyMark = document.createElement("span");
+                            emptyMark.className = "empty-cell";
+                            emptyMark.setAttribute("aria-hidden", "true");
+                            emptyMark.textContent = "+";
+                            button.appendChild(emptyMark);
+                            cell.appendChild(button);
                         } else {
                             entries.forEach(function (entry) {
+                                if (editingEntry && editingEntry.entryId === entry.id && editingEntry.field === part) {
+                                    cell.classList.add("calendar-editing-cell");
+                                    cell.appendChild(createCalendarEditor(entry, exercise, dateKey, part));
+                                    return;
+                                }
+
+                                const button = document.createElement("button");
+                                button.type = "button";
+                                button.className = "calendar-cell";
+                                button.dataset.exerciseId = exercise.id;
+                                button.dataset.date = dateKey;
+                                button.dataset.entryId = entry.id;
+                                button.dataset.field = part;
+                                const fieldValue = part === "weight" ? entry.weight : entry.trend;
+                                button.setAttribute("aria-label", fieldValue === null
+                                    ? "Add " + part + " for " + exercise.name + " on " + dateKey
+                                    : "Edit " + part + " (" +
+                                        (part === "weight" ? entry.weight + " " + entry.unit : TRENDS[entry.trend]) +
+                                        ") for " + exercise.name + " on " + dateKey);
                                 const entryText = document.createElement("span");
-                                entryText.className = part === "weight"
-                                    ? "calendar-entry"
-                                    : "calendar-entry calendar-progress";
-                                entryText.textContent = part === "weight"
-                                    ? entry.weight + " " + entry.unit
-                                    : TREND_SYMBOLS[entry.trend];
+                                if (fieldValue === null) {
+                                    entryText.className = "empty-cell";
+                                    entryText.setAttribute("aria-hidden", "true");
+                                    entryText.textContent = "+";
+                                } else {
+                                    entryText.className = part === "weight"
+                                        ? "calendar-entry"
+                                        : "calendar-entry calendar-progress";
+                                    entryText.textContent = part === "weight"
+                                        ? entry.weight + " " + entry.unit
+                                        : TREND_SYMBOLS[entry.trend];
+                                }
                                 button.appendChild(entryText);
+                                cell.appendChild(button);
                             });
                         }
 
-                        cell.appendChild(button);
                         row.appendChild(cell);
                     });
                 });
@@ -784,9 +932,6 @@
             });
 
             if (data.exercises.length === 0) {
-                document.getElementById("selected-exercise-name").textContent = "Add an exercise to get started";
-                entryForm.hidden = true;
-                photoPlaceholder.hidden = true;
                 renderExerciseFilters();
                 renderCalendar();
                 return;
@@ -796,31 +941,50 @@
                 return exercise.id === previousId;
             }) ? previousId : data.exercises[0].id;
             exerciseSelect.value = selectedId;
-            const selectedExercise = data.exercises.find(function (exercise) {
-                return exercise.id === selectedId;
-            });
-            document.getElementById("selected-exercise-name").textContent = selectedExercise.name;
-            photoPlaceholder.setAttribute("aria-label", "Photo placeholder for " + selectedExercise.name);
-            entryForm.hidden = false;
             renderExerciseFilters();
             renderCalendar();
         }
 
-        exerciseSelect.addEventListener("change", render);
+        function setExerciseVisibility(exerciseId, visible) {
+            editingEntry = null;
+            if (visible) {
+                visibleExerciseIds.add(exerciseId);
+            } else {
+                visibleExerciseIds.delete(exerciseId);
+            }
+            exerciseFilterOptions.querySelectorAll("input[data-exercise-id]").forEach(function (checkbox) {
+                if (checkbox.dataset.exerciseId === exerciseId) {
+                    checkbox.checked = visible;
+                }
+            });
+            updateExerciseFilterCount();
+            renderCalendar();
+        }
+
+        exerciseSelect.addEventListener("change", function () {
+            editingEntry = null;
+            render();
+        });
         exerciseFilterOptions.addEventListener("change", function (event) {
             const checkbox = event.target.closest("input[type='checkbox'][data-exercise-id]");
             if (!checkbox) {
                 return;
             }
-            if (checkbox.checked) {
-                visibleExerciseIds.add(checkbox.dataset.exerciseId);
-            } else {
-                visibleExerciseIds.delete(checkbox.dataset.exerciseId);
-            }
-            updateExerciseFilterCount();
-            renderCalendar();
+            setExerciseVisibility(checkbox.dataset.exerciseId, checkbox.checked);
         });
-        document.getElementById("show-all-exercises").addEventListener("click", function () {
+        calendarRows.addEventListener("change", function (event) {
+            const checkbox = event.target.closest("input[type='checkbox'][data-exercise-id]");
+            if (!checkbox) {
+                return;
+            }
+            setExerciseVisibility(checkbox.dataset.exerciseId, checkbox.checked);
+        });
+        calendarHeader.addEventListener("click", function (event) {
+            const showAllButton = event.target.closest("button[data-action='show-all-exercises']");
+            if (!showAllButton) {
+                return;
+            }
+            editingEntry = null;
             data.exercises.forEach(function (exercise) {
                 visibleExerciseIds.add(exercise.id);
             });
@@ -831,24 +995,116 @@
             renderCalendar();
         });
         document.getElementById("previous-week").addEventListener("click", function () {
+            editingEntry = null;
             displayedWeekStart = addDays(displayedWeekStart, -7);
             renderCalendar();
         });
         document.getElementById("next-week").addEventListener("click", function () {
+            editingEntry = null;
             displayedWeekStart = addDays(displayedWeekStart, 7);
             renderCalendar();
         });
         calendarRows.addEventListener("click", function (event) {
+            const cancelButton = event.target.closest("button[data-action='cancel-inline-edit']");
+            if (cancelButton) {
+                editingEntry = null;
+                renderCalendar();
+                return;
+            }
+
             const cellButton = event.target.closest("button[data-exercise-id]");
             if (!cellButton) {
                 return;
             }
             exerciseSelect.value = cellButton.dataset.exerciseId;
-            entryDate.value = cellButton.dataset.date;
+            editingEntry = {
+                entryId: cellButton.dataset.entryId || null,
+                exerciseId: cellButton.dataset.exerciseId,
+                date: cellButton.dataset.date,
+                field: cellButton.dataset.field
+            };
             render();
-            entryWeight.focus();
-            setStatus("Selected " + document.getElementById("selected-exercise-name").textContent +
-                " for " + entryDate.value + ".", "");
+            const control = calendarRows.querySelector(".calendar-inline-editor input, .calendar-inline-editor select");
+            if (control) {
+                control.focus();
+            }
+        });
+        calendarRows.addEventListener("submit", function (event) {
+            const editor = event.target.closest("form.calendar-inline-editor");
+            if (!editor) {
+                return;
+            }
+            event.preventDefault();
+            if (!editor.reportValidity()) {
+                return;
+            }
+
+            let entry = editor.dataset.entryId
+                ? data.entries.find(function (candidate) {
+                    return candidate.id === editor.dataset.entryId;
+                })
+                : null;
+            if (editor.dataset.entryId && !entry) {
+                editingEntry = null;
+                renderCalendar();
+                setStatus("This entry could not be found. It may have changed in another tab.", "error");
+                return;
+            }
+
+            const field = editor.dataset.field;
+            const control = field === "weight"
+                ? editor.querySelector("input[type='number']")
+                : editor.querySelector("select:not([data-role='unit'])");
+            const unitControl = editor.querySelector("select[data-role='unit']");
+            let newWeight;
+            let newTrend;
+            const newUnit = unitControl
+                ? unitControl.value
+                : entry ? entry.unit : DEFAULT_WEIGHT_UNIT;
+            if (field === "weight") {
+                newWeight = Number(control.value);
+                if (!Number.isFinite(newWeight) || newWeight < 0 ||
+                    (newUnit !== "kg" && newUnit !== "lb")) {
+                    control.setCustomValidity("Enter a valid weight and unit.");
+                    control.reportValidity();
+                    return;
+                }
+            } else if (field === "progress" && Object.prototype.hasOwnProperty.call(TRENDS, control.value)) {
+                newTrend = control.value;
+            } else {
+                editingEntry = null;
+                renderCalendar();
+                setStatus("The selected entry field is not valid.", "error");
+                return;
+            }
+
+            let action = "Entry updated";
+            if (!entry) {
+                entry = {
+                    id: "entry-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+                    exerciseId: editor.dataset.exerciseId,
+                    date: editor.dataset.date,
+                    weight: null,
+                    unit: newUnit,
+                    trend: null,
+                    createdAt: Date.now()
+                };
+                data.entries.push(entry);
+                action = "Entry added";
+            }
+            if (field === "weight") {
+                entry.weight = newWeight;
+                entry.unit = newUnit;
+            } else {
+                entry.trend = newTrend;
+            }
+
+            const saved = saveData();
+            editingEntry = null;
+            renderCalendar();
+            setStatus(saved
+                ? action + " in this browser."
+                : action + " for this visit, but could not be saved in this browser.", saved ? "success" : "error");
         });
 
         document.getElementById("add-exercise-form").addEventListener("submit", function (event) {
@@ -876,45 +1132,6 @@
             announceSaved("Exercise");
         });
 
-        entryForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            if (!entryForm.reportValidity()) {
-                return;
-            }
-
-            const selectedTrend = entryForm.querySelector('input[name="trend"]:checked');
-            if (!selectedTrend) {
-                return;
-            }
-            const weight = Number(entryWeight.value);
-            if (!Number.isFinite(weight) || weight < 0) {
-                entryWeight.setCustomValidity("Enter a valid weight of zero or more.");
-                entryWeight.reportValidity();
-                return;
-            }
-            entryWeight.setCustomValidity("");
-
-            data.entries.push({
-                id: "entry-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
-                exerciseId: exerciseSelect.value,
-                date: entryDate.value,
-                weight: weight,
-                unit: weightUnit.value,
-                trend: selectedTrend.value,
-                createdAt: Date.now()
-            });
-            displayedWeekStart = startOfWeek(parseLocalDate(entryDate.value));
-            render();
-            entryWeight.value = "";
-            selectedTrend.checked = false;
-            announceSaved("Entry");
-        });
-
-        entryWeight.addEventListener("input", function () {
-            entryWeight.setCustomValidity("");
-        });
-
-        entryDate.value = localDateString();
         render();
     </script>
 </body>
