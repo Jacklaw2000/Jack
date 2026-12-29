@@ -265,151 +265,95 @@ https://musclewiki.com/exercise/dumbbell-skullcrusher?model=m
     </main>
 
     <script>
-        const programmes = [
-            {
-                date: "2026-04-15",
-                label: "15 Apr 2026",
-                source: "Jack Endurance Programme 7",
-                exercises: [
-                    ["Walking Lunges", 30, "5 kg dumbbells", "1 min"],
-                    ["Smith Machine Squat", 15, "Bar", "1 min"],
-                    ["Deadlift from rack", 15, "20 kg bar + 7.5 kg each side", "1 min"],
-                    ["Row against the bench", 15, "7.5 kg dumbbell", "1 min"],
-                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
-                    ["Pullover Cable", 15, "15 kg", "1 min"],
-                    ["Chest Fly", 15, "7.5 kg", "1 min"],
-                    ["Reverse fly head against bench", 15, "3 kg", "1 min"],
-                    ["Side and Front raises", 15, "3 kg", "1 min"],
-                    ["Bicep Curl Cable Machine", 15, "7.5 kg", "1 min"],
-                    ["Triceps Extension Sitting", 15, "10 kg dumbbell", "1 min"]
-                ]
-            },
-            {
-                date: "2025-10-29",
-                label: "29 Oct 2025",
-                source: "Jack Endurance Programme 6",
-                exercises: [
-                    ["Reverse Lunges", 15, "5 kg dumbbell", "1 min"],
-                    ["Squat", 15, "10 kg one dumbbell", "1 min"],
-                    ["Romanian Deadlift", 15, "10 kg dumbbell", "1 min"],
-                    ["Row against the bench", 15, "10 kg dumbbell", "1 min"],
-                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
-                    ["Pullover", 15, "12.5 kg", "1 min"],
-                    ["Chest Fly", 15, "7.5 kg", "1 min"],
-                    ["Reverse fly head against bench", 15, "3 kg", "1 min"],
-                    ["Side and Front raises", 15, "3 kg", "1 min"],
-                    ["Bicep Curl Cable Machine", 15, "7.5 kg", "1 min"],
-                    ["Triceps Extension Sitting", 15, "10 kg dumbbell", "1 min"]
-                ]
-            },
-            {
-                date: "2025-08-12",
-                label: "12 Aug 2025",
-                source: "Jack Endurance Programme 5",
-                exercises: [
-                    ["Reverse Lunges", 15, "2.5 kg dumbbell", "1 min"],
-                    ["Squat", 15, "7.5 kg one dumbbell", "1 min"],
-                    ["Romanian Deadlift", 15, "10 kg dumbbell", "1 min"],
-                    ["Row against the bench", 15, "10 kg dumbbell", "1 min"],
-                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
-                    ["Pullover", 15, "15 kg", "1 min"],
-                    ["Chest Fly", 15, "5 kg", "30 sec"],
-                    ["Reverse fly head against bench", 15, "3 kg", "1 min"],
-                    ["Side and Front raises", 15, "3 kg", "1 min"],
-                    ["Bicep Curl Cable Machine", 15, "7.5 kg", "30 sec"],
-                    ["Triceps Extension Sitting", 15, "10 kg dumbbell", "1 min"]
-                ]
-            },
-            {
-                date: "2025-03-25",
-                label: "25 Mar 2025",
-                source: "Jack Endurance Programme 4",
-                exercises: [
-                    ["Reverse Lunges", 15, "2.5 kg dumbbell", "1 min"],
-                    ["Squat", 15, "7.5 kg one dumbbell", "1 min"],
-                    ["Romanian Deadlift", 15, "10 kg dumbbell", "1 min"],
-                    ["Row against the bench", 15, "10 kg dumbbell", "1 min"],
-                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
-                    ["Pullover on the floor", 15, "12 kg", "1 min"],
-                    ["Chest Fly Floor", 15, "7.5 kg", "30 sec"],
-                    ["Reverse fly seated", 15, "4 kg", "1 min"],
-                    ["Side and Front raises against wall", 15, "3 kg", "1 min"],
-                    ["Bicep Concentration Curl", 15, "7.5 kg dumbbell", "15 sec"],
-                    ["Triceps Extension", 15, "7.5 kg dumbbell", "1 min"]
-                ]
-            },
-            {
-                date: "2025-02-19",
-                label: "19 Feb 2025",
-                source: "Jack Endurance Programme3",
-                exercises: [
-                    ["Static Lunges", 15, "Bodyweight", "1 min 30 sec"],
-                    ["Bench Squat", 15, "Bodyweight", "1 min"],
-                    ["Romanian Deadlift against bench", 15, "12.5 kg dumbbell", "1 min"],
-                    ["One arm row", 15, "12.5 kg", "1 min"],
-                    ["Chest Press", 15, "12.5 kg", "1 min 30 sec"],
-                    ["Pullover on the floor", 15, "12 kg", "1 min"],
-                    ["Chest Fly Floor", 15, "7.5 kg", "30 sec"],
-                    ["Reverse fly seated", 15, "2.5 kg", "1 min"],
-                    ["Side and Front raises against wall", 15, "1.5 kg", "1 min"],
-                    ["Bicep Concentration Curl", 15, "10 kg dumbbell", "15 sec"],
-                    ["Triceps Extension", 15, "7.5 kg dumbbell", "1 min"]
-                ]
-            },
-            {
-                date: "2025-02-19",
-                label: "19 Feb 2025",
-                source: "Jack Endurance Programme 3 (alternate file)",
-                exercises: [
-                    ["Static Lunges", 15, "Bodyweight", "1 min 30 sec"],
-                    ["Bench Squat", 15, "Bodyweight", "1 min"],
-                    ["Romanian Deadlift against bench", 15, "5 kg dumbbell", "1 min"],
-                    ["One arm row", 15, "5 kg", "1 min"],
-                    ["Chest Press", 15, "7.5 kg", "1 min 30 sec"],
-                    ["Pullover on the floor", 15, "12 kg", "1 min"],
-                    ["Chest Fly Floor", 15, "5 kg", "30 sec"],
-                    ["Reverse fly seated", 15, "2.5 kg", "1 min"],
-                    ["Side and Front raises against wall", 15, "1.5 kg", "1 min"],
-                    ["Bicep Concentration Curl", 15, "7.5 kg dumbbell", "15 sec"],
-                    ["Triceps Extension", 15, "5 kg dumbbell", "1 min"]
-                ]
-            },
-            {
-                date: "2024-11-27",
-                label: "27 Nov 2024",
-                source: "Jack Endurance Programme2",
-                exercises: [
-                    ["Static Lunges", 15, "Bodyweight", "1 min 30 sec"],
-                    ["Bench Squat", 15, "Bodyweight", "1 min"],
-                    ["Romanian Deadlift against bench", 15, "5 kg dumbbell", "1 min"],
-                    ["One arm row", 15, "5 kg", "1 min"],
-                    ["Chest Press", 15, "7.5 kg", "1 min 30 sec"],
-                    ["Pulldown Machine", 15, "30 kg", "1 min"],
-                    ["Pectoral Fly Machine", 15, "22.5 kg", "1 min"],
-                    ["Rear Deltoid Machine", 15, "15 kg", "1 min"],
-                    ["Shoulder Press", 15, "4 kg", "1 min"],
-                    ["Seated Bicep Curl", 15, "4 kg", "1 min"],
-                    ["Lying Triceps Extension on the floor", 15, "3 kg", "1 min"]
-                ]
-            },
-            {
-                date: "2024-09-16",
-                label: "16 Sep 2024",
-                source: "Jack Endurance Programme_",
-                exercises: [
-                    ["Leg Press Machine", 15, "37.5 kg", "1 min"],
-                    ["Leg Extension Machine", 15, "30 kg", "1 min"],
-                    ["Seated Leg Curl Machine", 15, "45 kg", "1 min"],
-                    ["Row Machine", 15, "22.5 kg + 3.75 kg", "1 min"],
-                    ["Chest Press Floor", 15, "4 kg", "1 min"],
-                    ["Pulldown Machine", 15, "30 kg", "1 min"],
-                    ["Pectoral Fly Machine", 15, "22.5 kg", "1 min"],
-                    ["Rear Deltoid Machine", 15, "15 kg", "1 min"],
-                    ["Shoulder Press", 12, "4 kg", "1 min"],
-                    ["Seated Bicep Curl", 15, "4 kg", "1 min"],
-                    ["Lying Triceps Extension on the floor", 15, "3 kg", "1 min"]
-                ]
-            }
+        const exerciseRecords = [
+            ["Walking Lunges", 30, "1 min"],
+            ["Smith Machine Squat", 15, "1 min"],
+            ["Deadlift from rack", 15, "1 min"],
+            ["Row against the bench", 15, "1 min"],
+            ["Chest Press Smith Machine", 15, "1 min"],
+            ["Pullover Cable", 15, "1 min"],
+            ["Chest Fly", 15, "1 min"],
+            ["Reverse fly head against bench", 15, "1 min"],
+            ["Side and Front raises", 15, "1 min"],
+            ["Bicep Curl Cable Machine", 15, "1 min"],
+            ["Triceps Extension Sitting", 15, "1 min"],
+            ["Reverse Lunges", 15, "1 min"],
+            ["Squat", 15, "1 min"],
+            ["Romanian Deadlift", 15, "1 min"],
+            ["Row against the bench", 15, "1 min"],
+            ["Chest Press Smith Machine", 15, "1 min"],
+            ["Pullover", 15, "1 min"],
+            ["Chest Fly", 15, "1 min"],
+            ["Reverse fly head against bench", 15, "1 min"],
+            ["Side and Front raises", 15, "1 min"],
+            ["Bicep Curl Cable Machine", 15, "1 min"],
+            ["Triceps Extension Sitting", 15, "1 min"],
+            ["Reverse Lunges", 15, "1 min"],
+            ["Squat", 15, "1 min"],
+            ["Romanian Deadlift", 15, "1 min"],
+            ["Row against the bench", 15, "1 min"],
+            ["Chest Press Smith Machine", 15, "1 min"],
+            ["Pullover", 15, "1 min"],
+            ["Chest Fly", 15, "30 sec"],
+            ["Reverse fly head against bench", 15, "1 min"],
+            ["Side and Front raises", 15, "1 min"],
+            ["Bicep Curl Cable Machine", 15, "30 sec"],
+            ["Triceps Extension Sitting", 15, "1 min"],
+            ["Reverse Lunges", 15, "1 min"],
+            ["Squat", 15, "1 min"],
+            ["Romanian Deadlift", 15, "1 min"],
+            ["Row against the bench", 15, "1 min"],
+            ["Chest Press Smith Machine", 15, "1 min"],
+            ["Pullover on the floor", 15, "1 min"],
+            ["Chest Fly Floor", 15, "30 sec"],
+            ["Reverse fly seated", 15, "1 min"],
+            ["Side and Front raises against wall", 15, "1 min"],
+            ["Bicep Concentration Curl", 15, "15 sec"],
+            ["Triceps Extension", 15, "1 min"],
+            ["Static Lunges", 15, "1 min 30 sec"],
+            ["Bench Squat", 15, "1 min"],
+            ["Romanian Deadlift against bench", 15, "1 min"],
+            ["One arm row", 15, "1 min"],
+            ["Chest Press", 15, "1 min 30 sec"],
+            ["Pullover on the floor", 15, "1 min"],
+            ["Chest Fly Floor", 15, "30 sec"],
+            ["Reverse fly seated", 15, "1 min"],
+            ["Side and Front raises against wall", 15, "1 min"],
+            ["Bicep Concentration Curl", 15, "15 sec"],
+            ["Triceps Extension", 15, "1 min"],
+            ["Static Lunges", 15, "1 min 30 sec"],
+            ["Bench Squat", 15, "1 min"],
+            ["Romanian Deadlift against bench", 15, "1 min"],
+            ["One arm row", 15, "1 min"],
+            ["Chest Press", 15, "1 min 30 sec"],
+            ["Pullover on the floor", 15, "1 min"],
+            ["Chest Fly Floor", 15, "30 sec"],
+            ["Reverse fly seated", 15, "1 min"],
+            ["Side and Front raises against wall", 15, "1 min"],
+            ["Bicep Concentration Curl", 15, "15 sec"],
+            ["Triceps Extension", 15, "1 min"],
+            ["Static Lunges", 15, "1 min 30 sec"],
+            ["Bench Squat", 15, "1 min"],
+            ["Romanian Deadlift against bench", 15, "1 min"],
+            ["One arm row", 15, "1 min"],
+            ["Chest Press", 15, "1 min 30 sec"],
+            ["Pulldown Machine", 15, "1 min"],
+            ["Pectoral Fly Machine", 15, "1 min"],
+            ["Rear Deltoid Machine", 15, "1 min"],
+            ["Shoulder Press", 15, "1 min"],
+            ["Seated Bicep Curl", 15, "1 min"],
+            ["Lying Triceps Extension on the floor", 15, "1 min"],
+            ["Leg Press Machine", 15, "1 min"],
+            ["Leg Extension Machine", 15, "1 min"],
+            ["Seated Leg Curl Machine", 15, "1 min"],
+            ["Row Machine", 15, "1 min"],
+            ["Chest Press Floor", 15, "1 min"],
+            ["Pulldown Machine", 15, "1 min"],
+            ["Pectoral Fly Machine", 15, "1 min"],
+            ["Rear Deltoid Machine", 15, "1 min"],
+            ["Shoulder Press", 12, "1 min"],
+            ["Seated Bicep Curl", 15, "1 min"],
+            ["Lying Triceps Extension on the floor", 15, "1 min"]
         ];
 
         const exerciseGroups = [
@@ -663,18 +607,16 @@ https://musclewiki.com/exercise/dumbbell-skullcrusher?model=m
                 }
 
                 const variations = new Map();
-                programmes.forEach(function (programme) {
-                    programme.exercises.forEach(function (exercise) {
-                        if (!matchesGroup(exercise[0], group)) {
-                            return;
-                        }
-                        if (!variations.has(exercise[0])) {
-                            variations.set(exercise[0], []);
-                        }
-                        variations.get(exercise[0]).push({
-                            reps: exercise[1],
-                            rest: exercise[3]
-                        });
+                exerciseRecords.forEach(function (exercise) {
+                    if (!matchesGroup(exercise[0], group)) {
+                        return;
+                    }
+                    if (!variations.has(exercise[0])) {
+                        variations.set(exercise[0], []);
+                    }
+                    variations.get(exercise[0]).push({
+                        reps: exercise[1],
+                        rest: exercise[2]
                     });
                 });
 
