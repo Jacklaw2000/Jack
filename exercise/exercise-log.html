@@ -147,13 +147,21 @@
         }
 
         .exercise-filter-option {
-            display: inline-flex;
+            display: flex;
             align-items: center;
             gap: 7px;
             min-height: 38px;
             padding: 6px 9px;
             border: 1px solid #cbd3dc;
             border-radius: 6px;
+        }
+
+        .exercise-filter-label {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
             cursor: pointer;
         }
 
@@ -172,23 +180,38 @@
             accent-color: #1456a0;
         }
 
-        .exercise-filter-photo {
+        .exercise-filter-image-link {
             flex: 0 0 28px;
             width: 28px;
             height: 28px;
+            margin-left: auto;
+        }
+
+        .exercise-filter-photo {
+            display: block;
+            width: 100%;
+            height: 100%;
             border-radius: 4px;
             object-fit: cover;
         }
 
-        .exercise-filter-option span {
+        .exercise-filter-label span {
             min-width: 0;
             overflow-wrap: anywhere;
         }
 
-        .calendar-exercise-toggle {
+        .calendar-exercise-entry {
             display: flex;
             align-items: center;
             gap: 7px;
+        }
+
+        .calendar-exercise-toggle {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
             cursor: pointer;
         }
 
@@ -207,10 +230,17 @@
             accent-color: #1456a0;
         }
 
-        .calendar-exercise-photo {
+        .calendar-exercise-image-link {
             flex: 0 0 30px;
             width: 30px;
             height: 30px;
+            margin-left: auto;
+        }
+
+        .calendar-exercise-photo {
+            display: block;
+            width: 100%;
+            height: 100%;
             border-radius: 4px;
             object-fit: cover;
         }
@@ -497,6 +527,7 @@
         const STORAGE_KEY = "exercise-log-v1";
         const DEFAULT_WEIGHT_UNIT = "kg";
         const exercisePhotos = window.exercisePhotos;
+        const muscleWikiVideos = window.muscleWikiVideos;
         const STARTER_EXERCISES = [];
         const starterExerciseNames = new Set();
         gymProgrammes.forEach(function (programme) {
@@ -750,8 +781,10 @@
         function renderExerciseFilters() {
             exerciseFilterOptions.replaceChildren();
             data.exercises.forEach(function (exercise) {
+                const option = document.createElement("div");
+                option.className = "exercise-filter-option";
                 const label = document.createElement("label");
-                label.className = "exercise-filter-option";
+                label.className = "exercise-filter-label";
                 const checkbox = document.createElement("input");
                 checkbox.type = "checkbox";
                 checkbox.checked = visibleExerciseIds.has(exercise.id);
@@ -765,11 +798,26 @@
                     image.src = photoPath;
                     image.alt = "";
                     image.loading = "lazy";
-                    label.append(checkbox, image, name);
+                    label.append(checkbox, name);
+                    option.appendChild(label);
+                    const videos = muscleWikiVideos[exercise.name];
+                    if (videos && videos.length > 0) {
+                        const link = document.createElement("a");
+                        link.className = "exercise-filter-image-link";
+                        link.href = videos[0].url;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.setAttribute("aria-label", "View " + exercise.name + " on MuscleWiki");
+                        link.appendChild(image);
+                        option.appendChild(link);
+                    } else {
+                        option.appendChild(image);
+                    }
                 } else {
                     label.append(checkbox, name);
+                    option.appendChild(label);
                 }
-                exerciseFilterOptions.appendChild(label);
+                exerciseFilterOptions.appendChild(option);
             });
             updateExerciseFilterCount();
         }
@@ -921,6 +969,10 @@
                 exerciseName.textContent = exercise.name;
                 const exerciseLabel = document.createElement("label");
                 exerciseLabel.className = "calendar-exercise-toggle";
+                exerciseLabel.append(exerciseToggle, exerciseName);
+                const exerciseHeading = document.createElement("div");
+                exerciseHeading.className = "calendar-exercise-entry";
+                exerciseHeading.appendChild(exerciseLabel);
                 const photoPath = exercisePhotos[exercise.name];
                 if (photoPath) {
                     const image = document.createElement("img");
@@ -928,11 +980,21 @@
                     image.src = photoPath;
                     image.alt = "";
                     image.loading = "lazy";
-                    exerciseLabel.append(exerciseToggle, image, exerciseName);
-                } else {
-                    exerciseLabel.append(exerciseToggle, exerciseName);
+                    const videos = muscleWikiVideos[exercise.name];
+                    if (videos && videos.length > 0) {
+                        const link = document.createElement("a");
+                        link.className = "calendar-exercise-image-link";
+                        link.href = videos[0].url;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.setAttribute("aria-label", "View " + exercise.name + " on MuscleWiki");
+                        link.appendChild(image);
+                        exerciseHeading.appendChild(link);
+                    } else {
+                        exerciseHeading.appendChild(image);
+                    }
                 }
-                exerciseCell.appendChild(exerciseLabel);
+                exerciseCell.appendChild(exerciseHeading);
                 row.appendChild(exerciseCell);
 
                 dates.forEach(function (date) {
