@@ -112,3 +112,36 @@ window.gymProgrammes = [
         ]
     }
 ];
+
+window.exercisePhotos = {
+    "Walking Lunges": "images/lunges.jpg",
+    "Reverse Lunges": "images/lunges.jpg",
+    "Static Lunges": "images/lunges.jpg",
+    "Smith Machine Squat": "images/smith-machine-squat.jpg",
+    "Squat": "images/squat.jpg",
+    "Bench Squat": "images/bench-squat.jpg",
+    "Romanian Deadlift": "images/romanian-deadlift.jpg",
+    "Romanian Deadlift against bench": "images/romanian-deadlift-against-bench.jpg",
+    "Deadlift from rack": "images/deadlift-from-rack.jpg",
+    "Row against the bench": "images/row-against-the-bench.jpg",
+    "One arm row": "images/one-arm-row.jpg",
+    "Chest Press Smith Machine": "images/chest-press-smith-machine.jpg",
+    "Chest Press": "images/chest-press.jpg",
+    "Chest Press Floor": "images/chest-press-floor.jpg",
+    "Pullover Cable": "images/pullover-cable.jpg",
+    "Pullover": "images/pullover.jpg",
+    "Pullover on the floor": "images/pullover-on-the-floor.jpg",
+    "Chest Fly": "images/chest-fly.jpg",
+    "Chest Fly Floor": "images/chest-fly-floor.jpg",
+    "Reverse fly head against bench": "images/reverse-fly-head-against-bench.jpg",
+    "Reverse fly seated": "images/reverse-fly-seated.jpg",
+    "Side and Front raises": "images/side-and-front-raises.jpg",
+    "Side and Front raises against wall": "images/side-and-front-raises.jpg",
+    "Shoulder Press": "images/shoulder-press.jpg",
+    "Bicep Curl Cable Machine": "images/bicep-curl-cable-machine.jpg",
+    "Bicep Concentration Curl": "images/bicep-concentration-curl.png",
+    "Seated Bicep Curl": "images/seated-bicep-curl.jpg",
+    "Triceps Extension Sitting": "images/triceps-extension-sitting.jfif",
+    "Triceps Extension": "images/triceps-extension.jpg",
+    "Lying Triceps Extension on the floor": "images/lying-triceps-extension-on-the-floor.jpg"
+};

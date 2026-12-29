@@ -172,6 +172,19 @@
             accent-color: #1456a0;
         }
 
+        .exercise-filter-photo {
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .exercise-filter-option span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
         .calendar-exercise-toggle {
             display: flex;
             align-items: center;
@@ -192,6 +205,19 @@
             appearance: auto;
             border-radius: 0;
             accent-color: #1456a0;
+        }
+
+        .calendar-exercise-photo {
+            flex: 0 0 30px;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .calendar-exercise-name {
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .filter-empty {
@@ -470,6 +496,7 @@
         const GATE_SESSION_KEY = "exercise-page-unlocked";
         const STORAGE_KEY = "exercise-log-v1";
         const DEFAULT_WEIGHT_UNIT = "kg";
+        const exercisePhotos = window.exercisePhotos;
         const STARTER_EXERCISES = [];
         const starterExerciseNames = new Set();
         gymProgrammes.forEach(function (programme) {
@@ -731,7 +758,17 @@
                 checkbox.dataset.exerciseId = exercise.id;
                 const name = document.createElement("span");
                 name.textContent = exercise.name;
-                label.append(checkbox, name);
+                const photoPath = exercisePhotos[exercise.name];
+                if (photoPath) {
+                    const image = document.createElement("img");
+                    image.className = "exercise-filter-photo";
+                    image.src = photoPath;
+                    image.alt = "";
+                    image.loading = "lazy";
+                    label.append(checkbox, image, name);
+                } else {
+                    label.append(checkbox, name);
+                }
                 exerciseFilterOptions.appendChild(label);
             });
             updateExerciseFilterCount();
@@ -880,10 +917,21 @@
                 exerciseToggle.dataset.exerciseId = exercise.id;
                 exerciseToggle.setAttribute("aria-label", "Show " + exercise.name + " in the calendar");
                 const exerciseName = document.createElement("span");
+                exerciseName.className = "calendar-exercise-name";
                 exerciseName.textContent = exercise.name;
                 const exerciseLabel = document.createElement("label");
                 exerciseLabel.className = "calendar-exercise-toggle";
-                exerciseLabel.append(exerciseToggle, exerciseName);
+                const photoPath = exercisePhotos[exercise.name];
+                if (photoPath) {
+                    const image = document.createElement("img");
+                    image.className = "calendar-exercise-photo";
+                    image.src = photoPath;
+                    image.alt = "";
+                    image.loading = "lazy";
+                    exerciseLabel.append(exerciseToggle, image, exerciseName);
+                } else {
+                    exerciseLabel.append(exerciseToggle, exerciseName);
+                }
                 exerciseCell.appendChild(exerciseLabel);
                 row.appendChild(exerciseCell);
 
