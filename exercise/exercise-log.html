@@ -430,6 +430,12 @@
                 <strong id="week-label" aria-live="polite"></strong>
                 <button id="next-week" type="button" aria-label="Show next week">Next week →</button>
             </div>
+            <div class="field">
+                <label for="programme-filter">Gym programme</label>
+                <select id="programme-filter">
+                    <option value="">All programmes</option>
+                </select>
+            </div>
             <details class="exercise-filter">
                 <summary>Filter exercises (<span id="exercise-filter-count"></span>)</summary>
                 <div class="exercise-filter-content">
@@ -447,39 +453,37 @@
             </div>
         </section>
 
-        <section class="panel" aria-labelledby="exercise-picker-heading">
-            <h2 id="exercise-picker-heading">Choose an exercise</h2>
-            <div class="field">
-                <label for="exercise-select">Exercise</label>
-                <select id="exercise-select"></select>
-            </div>
-            <form id="add-exercise-form" class="add-exercise">
-                <div class="field">
-                    <label for="new-exercise-name">Add an exercise</label>
-                    <input id="new-exercise-name" name="exerciseName" maxlength="60" required>
-                </div>
-                <button type="submit">Add exercise</button>
-            </form>
-        </section>
-
         <p id="status" role="status" aria-live="polite"></p>
     </main>
 
+    <script src="gym-programmes.js"></script>
     <script>
         const PAGE_PASSWORD = "8008";
         const GATE_SESSION_KEY = "exercise-page-unlocked";
         const STORAGE_KEY = "exercise-log-v1";
         const DEFAULT_WEIGHT_UNIT = "kg";
-        const STARTER_EXERCISES = [
-            { id: "barbell-squat", name: "Barbell Squat" },
-            { id: "bench-press", name: "Bench Press" },
-            { id: "deadlift", name: "Deadlift" },
-            { id: "overhead-press", name: "Overhead Press" },
-            { id: "barbell-row", name: "Barbell Row" },
-            { id: "lat-pulldown", name: "Lat Pulldown" },
-            { id: "leg-press", name: "Leg Press" },
-            { id: "bicep-curl", name: "Bicep Curl" }
-        ];
+        const STARTER_EXERCISES = [];
+        const starterExerciseNames = new Set();
+        gymProgrammes.forEach(function (programme) {
+            programme.exercises.forEach(function (record) {
+                const name = record[0];
+                const normalizedName = name.toLocaleLowerCase();
+                if (!starterExerciseNames.has(normalizedName)) {
+                    STARTER_EXERCISES.push({
+                        id: "exercise-" + normalizedName.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+                        name: name
+                    });
+                    starterExerciseNames.add(normalizedName);
+                }
+            });
+        });
+        const gymProgrammeFilter = document.getElementById("programme-filter");
+        gymProgrammes.forEach(function (programme) {
+            const option = document.createElement("option");
+            option.value = programme.name;
+            option.textContent = programme.name;
+            gymProgrammeFilter.appendChild(option);
+        });
         const TRENDS = {
             increase: "↑ Increase",
             stay: "— Stay",
@@ -491,7 +495,6 @@
             decrease: "↓"
         };
         const status = document.getElementById("status");
-        const exerciseSelect = document.getElementById("exercise-select");
         const exerciseFilterOptions = document.getElementById("exercise-filter-options");
         const exerciseFilterCount = document.getElementById("exercise-filter-count");
         const filterEmpty = document.getElementById("filter-empty");
@@ -592,6 +595,16 @@
                 if (!isValidData(parsed)) {
                     throw new Error("The saved exercise log has an invalid format.");
                 }
+                const savedNames = new Set(parsed.exercises.map(function (exercise) {
+                    return exercise.name.trim().toLocaleLowerCase();
+                }));
+                STARTER_EXERCISES.forEach(function (exercise) {
+                    const normalizedName = exercise.name.toLocaleLowerCase();
+                    if (!savedNames.has(normalizedName)) {
+                        parsed.exercises.push({ id: exercise.id, name: exercise.name });
+                        savedNames.add(normalizedName);
+                    }
+                });
                 return parsed;
             } catch (error) {
                 persistenceAvailable = false;
@@ -610,6 +623,7 @@
         const visibleExerciseIds = new Set(data.exercises.map(function (exercise) {
             return exercise.id;
         }));
+        let selectedExerciseId = null;
 
         function saveData() {
             if (!persistenceAvailable) {
@@ -669,6 +683,29 @@
             } else {
                 setStatus(action + " added for this visit, but could not be saved in this browser.", "error");
             }
+        }
+
+        function getProgrammeExerciseIds() {
+            const programmeName = gymProgrammeFilter.value;
+            if (!programmeName) {
+                return new Set(data.exercises.map(function (exercise) {
+                    return exercise.id;
+                }));
+            }
+            const programme = gymProgrammes.find(function (item) {
+                return item.name === programmeName;
+            });
+            if (!programme) {
+                return new Set();
+            }
+            const programmeExerciseNames = new Set(programme.exercises.map(function (record) {
+                return record[0].toLocaleLowerCase();
+            }));
+            return new Set(data.exercises.filter(function (exercise) {
+                return programmeExerciseNames.has(exercise.name.toLocaleLowerCase());
+            }).map(function (exercise) {
+                return exercise.id;
+            }));
         }
 
         function updateExerciseFilterCount() {
@@ -824,7 +861,7 @@
             filterEmpty.hidden = visibleExercises.length !== 0;
             visibleExercises.forEach(function (exercise) {
                 const row = document.createElement("tr");
-                if (exercise.id === exerciseSelect.value) {
+                if (exercise.id === selectedExerciseId) {
                     row.classList.add("selected-exercise");
                 }
                 const exerciseCell = document.createElement("th");
@@ -921,36 +958,20 @@
         }
 
         function render() {
-            const previousId = exerciseSelect.value;
-            exerciseSelect.replaceChildren();
-
-            data.exercises.forEach(function (exercise) {
-                const option = document.createElement("option");
-                option.value = exercise.id;
-                option.textContent = exercise.name;
-                exerciseSelect.appendChild(option);
-            });
-
-            if (data.exercises.length === 0) {
-                renderExerciseFilters();
-                renderCalendar();
-                return;
-            }
-
-            const selectedId = data.exercises.some(function (exercise) {
-                return exercise.id === previousId;
-            }) ? previousId : data.exercises[0].id;
-            exerciseSelect.value = selectedId;
             renderExerciseFilters();
             renderCalendar();
         }
 
         function setExerciseVisibility(exerciseId, visible) {
             editingEntry = null;
+            gymProgrammeFilter.value = "";
             if (visible) {
                 visibleExerciseIds.add(exerciseId);
             } else {
                 visibleExerciseIds.delete(exerciseId);
+                if (selectedExerciseId === exerciseId) {
+                    selectedExerciseId = null;
+                }
             }
             exerciseFilterOptions.querySelectorAll("input[data-exercise-id]").forEach(function (checkbox) {
                 if (checkbox.dataset.exerciseId === exerciseId) {
@@ -961,9 +982,14 @@
             renderCalendar();
         }
 
-        exerciseSelect.addEventListener("change", function () {
+        gymProgrammeFilter.addEventListener("change", function () {
             editingEntry = null;
-            render();
+            visibleExerciseIds.clear();
+            getProgrammeExerciseIds().forEach(function (exerciseId) {
+                visibleExerciseIds.add(exerciseId);
+            });
+            renderExerciseFilters();
+            renderCalendar();
         });
         exerciseFilterOptions.addEventListener("change", function (event) {
             const checkbox = event.target.closest("input[type='checkbox'][data-exercise-id]");
@@ -985,6 +1011,7 @@
                 return;
             }
             editingEntry = null;
+            gymProgrammeFilter.value = "";
             data.exercises.forEach(function (exercise) {
                 visibleExerciseIds.add(exercise.id);
             });
@@ -1016,7 +1043,7 @@
             if (!cellButton) {
                 return;
             }
-            exerciseSelect.value = cellButton.dataset.exerciseId;
+            selectedExerciseId = cellButton.dataset.exerciseId;
             editingEntry = {
                 entryId: cellButton.dataset.entryId || null,
                 exerciseId: cellButton.dataset.exerciseId,
@@ -1105,31 +1132,6 @@
             setStatus(saved
                 ? action + " in this browser."
                 : action + " for this visit, but could not be saved in this browser.", saved ? "success" : "error");
-        });
-
-        document.getElementById("add-exercise-form").addEventListener("submit", function (event) {
-            event.preventDefault();
-            const nameInput = document.getElementById("new-exercise-name");
-            const name = nameInput.value.trim();
-            if (!name) {
-                nameInput.focus();
-                return;
-            }
-            if (data.exercises.some(function (exercise) {
-                return exercise.name.toLocaleLowerCase() === name.toLocaleLowerCase();
-            })) {
-                setStatus("That exercise is already in the list.", "error");
-                return;
-            }
-
-            const id = "custom-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-            data.exercises.push({ id: id, name: name });
-            visibleExerciseIds.add(id);
-            render();
-            exerciseSelect.value = id;
-            render();
-            nameInput.value = "";
-            announceSaved("Exercise");
         });
 
         render();
