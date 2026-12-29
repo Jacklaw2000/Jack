@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise List</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+            background: #f3f5f7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px 48px;
+        }
+
+        main {
+            width: min(100%, 1100px);
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            text-align: center;
+        }
+
+        .intro {
+            margin: 0 auto 22px;
+            max-width: 700px;
+            color: #536171;
+            text-align: center;
+            line-height: 1.5;
+        }
+https://musclewiki.com/exercise/dumbbell-skullcrusher?model=m
+        .directory-link {
+            margin: -10px 0 22px;
+            text-align: center;
+        }
+
+        .directory-link a {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 6px;
+            background: #1456a0;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .exercise-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 14px;
+        }
+
+        .exercise-card {
+            overflow: hidden;
+            padding: 16px;
+            border: 1px solid #dce1e7;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 4px 14px rgb(31 41 55 / 6%);
+        }
+
+        .exercise-card h3 {
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+        }
+
+        .target-muscles {
+            margin: 0 0 14px;
+            color: #536171;
+            font-size: 0.9rem;
+        }
+
+        .muscle-tag {
+            display: inline-block;
+            margin: 0 4px 4px 0;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #eaf1f8;
+            color: #24466b;
+            font-size: 0.82rem;
+        }
+
+        .musclewiki-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin-top: 12px;
+        }
+
+        .musclewiki-links a {
+            color: #1456a0;
+            font-weight: 700;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 11px;
+            border: 1px solid #aeb8c4;
+            border-radius: 6px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+        }
+
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #8bbdff;
+            outline-offset: 2px;
+        }
+
+        #result-count {
+            margin: 0 0 16px;
+            color: #536171;
+        }
+
+        .exercise-photo {
+            display: block;
+            width: 100%;
+            height: 180px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            background: #f3f5f7;
+            object-fit: contain;
+        }
+
+        .exercise-details {
+            display: grid;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .exercise-details div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #e5e9ee;
+        }
+
+        .exercise-details dt {
+            color: #536171;
+        }
+
+        .exercise-details dd {
+            margin: 0;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .empty {
+            padding: 22px;
+            border: 1px solid #dce1e7;
+            border-radius: 10px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 6px;
+            color: #1456a0;
+        }
+
+        .muscle-library {
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px solid #dce1e7;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .muscle-library summary {
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .muscle-library-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px 16px;
+            margin-top: 16px;
+        }
+
+        .muscle-library-links a {
+            color: #1456a0;
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 18px 12px 36px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .exercise-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Exercise List</h1>
+        <p class="intro">Browse exercises with the muscle groups each can target. Weight ranges are broad estimates, not target weights.</p>
+        <p class="directory-link"><a href="/exercise/exercise-directory.html">Browse more exercises</a></p>
+
+        <section aria-label="Exercise catalogue">
+            <div class="filters">
+                <div>
+                    <label for="exercise-search">Find an exercise</label>
+                    <input id="exercise-search" type="search" placeholder="Search exercise names or variations">
+                </div>
+                <div>
+                    <label for="category-filter">Filter by target muscle group</label>
+                    <select id="category-filter">
+                        <option value="">All muscle groups</option>
+                        <option value="Legs">Legs</option>
+                        <option value="Chest">Chest</option>
+                        <option value="Back">Back</option>
+                        <option value="Shoulders">Shoulders</option>
+                        <option value="Biceps">Biceps</option>
+                        <option value="Forearms">Forearms</option>
+                        <option value="Triceps">Triceps</option>
+                    </select>
+                </div>
+            </div>
+            <p id="result-count" role="status" aria-live="polite"></p>
+            <div id="exercise-list"></div>
+            <p id="empty-message" class="empty" hidden>No exercises match those filters.</p>
+        </section>
+
+        <a class="back-link" href="/exercise/exercise.html">Back to Exercise Homepage</a>
+        <details class="muscle-library">
+            <summary>Browse MuscleWiki by muscle</summary>
+            <p>Open a muscle collection on MuscleWiki to see its exercise list and use the site's pagination for additional exercises.</p>
+            <nav id="muscle-library-links" class="muscle-library-links" aria-label="MuscleWiki muscle collections"></nav>
+        </details>
+    </main>
+
+    <script>
+        const programmes = [
+            {
+                date: "2026-04-15",
+                label: "15 Apr 2026",
+                source: "Jack Endurance Programme 7",
+                exercises: [
+                    ["Walking Lunges", 30, "5 kg dumbbells", "1 min"],
+                    ["Smith Machine Squat", 15, "Bar", "1 min"],
+                    ["Deadlift from rack", 15, "20 kg bar + 7.5 kg each side", "1 min"],
+                    ["Row against the bench", 15, "7.5 kg dumbbell", "1 min"],
+                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
+                    ["Pullover Cable", 15, "15 kg", "1 min"],
+                    ["Chest Fly", 15, "7.5 kg", "1 min"],
+                    ["Reverse fly head against bench", 15, "3 kg", "1 min"],
+                    ["Side and Front raises", 15, "3 kg", "1 min"],
+                    ["Bicep Curl Cable Machine", 15, "7.5 kg", "1 min"],
+                    ["Triceps Extension Sitting", 15, "10 kg dumbbell", "1 min"]
+                ]
+            },
+            {
+                date: "2025-10-29",
+                label: "29 Oct 2025",
+                source: "Jack Endurance Programme 6",
+                exercises: [
+                    ["Reverse Lunges", 15, "5 kg dumbbell", "1 min"],
+                    ["Squat", 15, "10 kg one dumbbell", "1 min"],
+                    ["Romanian Deadlift", 15, "10 kg dumbbell", "1 min"],
+                    ["Row against the bench", 15, "10 kg dumbbell", "1 min"],
+                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
+                    ["Pullover", 15, "12.5 kg", "1 min"],
+                    ["Chest Fly", 15, "7.5 kg", "1 min"],
+                    ["Reverse fly head against bench", 15, "3 kg", "1 min"],
+                    ["Side and Front raises", 15, "3 kg", "1 min"],
+                    ["Bicep Curl Cable Machine", 15, "7.5 kg", "1 min"],
+                    ["Triceps Extension Sitting", 15, "10 kg dumbbell", "1 min"]
+                ]
+            },
+            {
+                date: "2025-08-12",
+                label: "12 Aug 2025",
+                source: "Jack Endurance Programme 5",
+                exercises: [
+                    ["Reverse Lunges", 15, "2.5 kg dumbbell", "1 min"],
+                    ["Squat", 15, "7.5 kg one dumbbell", "1 min"],
+                    ["Romanian Deadlift", 15, "10 kg dumbbell", "1 min"],
+                    ["Row against the bench", 15, "10 kg dumbbell", "1 min"],
+                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
+                    ["Pullover", 15, "15 kg", "1 min"],
+                    ["Chest Fly", 15, "5 kg", "30 sec"],
+                    ["Reverse fly head against bench", 15, "3 kg", "1 min"],
+                    ["Side and Front raises", 15, "3 kg", "1 min"],
+                    ["Bicep Curl Cable Machine", 15, "7.5 kg", "30 sec"],
+                    ["Triceps Extension Sitting", 15, "10 kg dumbbell", "1 min"]
+                ]
+            },
+            {
+                date: "2025-03-25",
+                label: "25 Mar 2025",
+                source: "Jack Endurance Programme 4",
+                exercises: [
+                    ["Reverse Lunges", 15, "2.5 kg dumbbell", "1 min"],
+                    ["Squat", 15, "7.5 kg one dumbbell", "1 min"],
+                    ["Romanian Deadlift", 15, "10 kg dumbbell", "1 min"],
+                    ["Row against the bench", 15, "10 kg dumbbell", "1 min"],
+                    ["Chest Press Smith Machine", 15, "+2.5 kg + 1.25 kg each side", "1 min"],
+                    ["Pullover on the floor", 15, "12 kg", "1 min"],
+                    ["Chest Fly Floor", 15, "7.5 kg", "30 sec"],
+                    ["Reverse fly seated", 15, "4 kg", "1 min"],
+                    ["Side and Front raises against wall", 15, "3 kg", "1 min"],
+                    ["Bicep Concentration Curl", 15, "7.5 kg dumbbell", "15 sec"],
+                    ["Triceps Extension", 15, "7.5 kg dumbbell", "1 min"]
+                ]
+            },
+            {
+                date: "2025-02-19",
+                label: "19 Feb 2025",
+                source: "Jack Endurance Programme3",
+                exercises: [
+                    ["Static Lunges", 15, "Bodyweight", "1 min 30 sec"],
+                    ["Bench Squat", 15, "Bodyweight", "1 min"],
+                    ["Romanian Deadlift against bench", 15, "12.5 kg dumbbell", "1 min"],
+                    ["One arm row", 15, "12.5 kg", "1 min"],
+                    ["Chest Press", 15, "12.5 kg", "1 min 30 sec"],
+                    ["Pullover on the floor", 15, "12 kg", "1 min"],
+                    ["Chest Fly Floor", 15, "7.5 kg", "30 sec"],
+                    ["Reverse fly seated", 15, "2.5 kg", "1 min"],
+                    ["Side and Front raises against wall", 15, "1.5 kg", "1 min"],
+                    ["Bicep Concentration Curl", 15, "10 kg dumbbell", "15 sec"],
+                    ["Triceps Extension", 15, "7.5 kg dumbbell", "1 min"]
+                ]
+            },
+            {
+                date: "2025-02-19",
+                label: "19 Feb 2025",
+                source: "Jack Endurance Programme 3 (alternate file)",
+                exercises: [
+                    ["Static Lunges", 15, "Bodyweight", "1 min 30 sec"],
+                    ["Bench Squat", 15, "Bodyweight", "1 min"],
+                    ["Romanian Deadlift against bench", 15, "5 kg dumbbell", "1 min"],
+                    ["One arm row", 15, "5 kg", "1 min"],
+                    ["Chest Press", 15, "7.5 kg", "1 min 30 sec"],
+                    ["Pullover on the floor", 15, "12 kg", "1 min"],
+                    ["Chest Fly Floor", 15, "5 kg", "30 sec"],
+                    ["Reverse fly seated", 15, "2.5 kg", "1 min"],
+                    ["Side and Front raises against wall", 15, "1.5 kg", "1 min"],
+                    ["Bicep Concentration Curl", 15, "7.5 kg dumbbell", "15 sec"],
+                    ["Triceps Extension", 15, "5 kg dumbbell", "1 min"]
+                ]
+            },
+            {
+                date: "2024-11-27",
+                label: "27 Nov 2024",
+                source: "Jack Endurance Programme2",
+                exercises: [
+                    ["Static Lunges", 15, "Bodyweight", "1 min 30 sec"],
+                    ["Bench Squat", 15, "Bodyweight", "1 min"],
+                    ["Romanian Deadlift against bench", 15, "5 kg dumbbell", "1 min"],
+                    ["One arm row", 15, "5 kg", "1 min"],
+                    ["Chest Press", 15, "7.5 kg", "1 min 30 sec"],
+                    ["Pulldown Machine", 15, "30 kg", "1 min"],
+                    ["Pectoral Fly Machine", 15, "22.5 kg", "1 min"],
+                    ["Rear Deltoid Machine", 15, "15 kg", "1 min"],
+                    ["Shoulder Press", 15, "4 kg", "1 min"],
+                    ["Seated Bicep Curl", 15, "4 kg", "1 min"],
+                    ["Lying Triceps Extension on the floor", 15, "3 kg", "1 min"]
+                ]
+            },
+            {
+                date: "2024-09-16",
+                label: "16 Sep 2024",
+                source: "Jack Endurance Programme_",
+                exercises: [
+                    ["Leg Press Machine", 15, "37.5 kg", "1 min"],
+                    ["Leg Extension Machine", 15, "30 kg", "1 min"],
+                    ["Seated Leg Curl Machine", 15, "45 kg", "1 min"],
+                    ["Row Machine", 15, "22.5 kg + 3.75 kg", "1 min"],
+                    ["Chest Press Floor", 15, "4 kg", "1 min"],
+                    ["Pulldown Machine", 15, "30 kg", "1 min"],
+                    ["Pectoral Fly Machine", 15, "22.5 kg", "1 min"],
+                    ["Rear Deltoid Machine", 15, "15 kg", "1 min"],
+                    ["Shoulder Press", 12, "4 kg", "1 min"],
+                    ["Seated Bicep Curl", 15, "4 kg", "1 min"],
+                    ["Lying Triceps Extension on the floor", 15, "3 kg", "1 min"]
+                ]
+            }
+        ];
+
+        const exerciseGroups = [
+            { name: "Lunges", targetGroups: ["Legs"], muscles: ["Quadriceps", "Glutes", "Hamstrings"], matches: ["Lunges"], weightRange: "BW–50 kg" },
+            { name: "Squats", targetGroups: ["Legs"], muscles: ["Quadriceps", "Glutes", "Hamstrings"], matches: ["Squat"], weightRange: "BW–250 kg+" },
+            { name: "Romanian deadlift", targetGroups: ["Legs", "Back"], muscles: ["Hamstrings", "Glutes", "Lower back"], matches: ["Romanian Deadlift"], weightRange: "5–250 kg+" },
+            { name: "Rack deadlift", targetGroups: ["Legs", "Back"], muscles: ["Glutes", "Hamstrings", "Quadriceps", "Lower back"], matches: ["Deadlift from rack"], weightRange: "20–300 kg+" },
+            { name: "Leg press", targetGroups: ["Legs"], muscles: ["Quadriceps", "Glutes", "Hamstrings"], matches: ["Leg Press Machine"], weightRange: "20–500 kg+" },
+            { name: "Leg extension", targetGroups: ["Legs"], muscles: ["Quadriceps"], matches: ["Leg Extension Machine"], weightRange: "5–150 kg" },
+            { name: "Seated leg curl", targetGroups: ["Legs"], muscles: ["Hamstrings"], matches: ["Seated Leg Curl Machine"], weightRange: "5–150 kg" },
+            { name: "Chest press", targetGroups: ["Chest", "Shoulders", "Triceps"], muscles: ["Chest", "Front shoulders", "Triceps"], matches: ["Chest Press"], weightRange: "2.5–200 kg+" },
+            { name: "Chest fly", targetGroups: ["Chest", "Shoulders"], muscles: ["Chest", "Front shoulders"], matches: ["Chest Fly", "Pectoral Fly"], weightRange: "1–100 kg" },
+            { name: "Rows", targetGroups: ["Back", "Biceps"], muscles: ["Upper back", "Lats", "Rear shoulders", "Biceps"], matches: ["row"], weightRange: "2.5–200 kg+" },
+            { name: "Pulldown", targetGroups: ["Back", "Biceps"], muscles: ["Lats", "Upper back", "Biceps"], matches: ["Pulldown Machine"], weightRange: "5–200 kg+" },
+            { name: "Pullover", targetGroups: ["Back", "Chest", "Triceps"], muscles: ["Lats", "Chest", "Triceps"], matches: ["Pullover"], weightRange: "2.5–100 kg" },
+            { name: "Shoulder press", targetGroups: ["Shoulders", "Triceps"], muscles: ["Shoulders", "Triceps"], matches: ["Shoulder Press"], weightRange: "1–150 kg" },
+            { name: "Reverse fly", targetGroups: ["Shoulders", "Back"], muscles: ["Rear shoulders", "Upper back"], matches: ["Reverse fly", "Revers fly", "Rear Deltoid"], weightRange: "1–100 kg" },
+            { name: "Side and front raises", targetGroups: ["Shoulders"], muscles: ["Side shoulders", "Front shoulders"], matches: ["Side and Front raises"], weightRange: "1–50 kg" },
+            { name: "Bicep curl", targetGroups: ["Biceps", "Forearms"], muscles: ["Biceps", "Forearms"], matches: ["Bicep"], weightRange: "1–100 kg" },
+            { name: "Triceps extension", targetGroups: ["Triceps"], muscles: ["Triceps"], matches: ["Triceps"], weightRange: "1–100 kg" }
+        ];
+        const exercisePhotos = {
+            "Walking Lunges": "images/e4868e3c0882.jpg",
+            "Reverse Lunges": "images/e4868e3c0882.jpg",
+            "Static Lunges": "images/e4868e3c0882.jpg",
+            "Smith Machine Squat": "images/49cec4d4710b.jpg",
+            "Squat": "images/531e4f01ab72.jpg",
+            "Bench Squat": "images/2a38ab9364db.jpg",
+            "Romanian Deadlift": "images/52b1fd8cc8f4.jpg",
+            "Romanian Deadlift against bench": "images/6542decf2ec1.jpg",
+            "Deadlift from rack": "images/dbdd243db6a1.jpg",
+            "Row against the bench": "images/15a8fc4df6c3.jpg",
+            "One arm row": "images/2f4ac3a4a35b.jpg",
+            "Chest Press Smith Machine": "images/495a1a3c9b1e.jpg",
+            "Chest Press": "images/4db436670da0.jpg",
+            "Chest Press Floor": "images/81d8878e5898.jpg",
+            "Pullover Cable": "images/b54717bbc64b.jpg",
+            "Pullover": "images/b27f45273d57.jpg",
+            "Pullover on the floor": "images/385be21934f1.jpg",
+            "Chest Fly": "images/49f0ac185443.jpg",
+            "Chest Fly Floor": "images/08762897c609.jpg",
+            "Reverse fly head against bench": "images/abea59169b22.jpg",
+            "Reverse fly seated": "images/09dcad57d135.jpg",
+            "Side and Front raises": "images/0403e4ec44af.jpg",
+            "Side and Front raises against wall": "images/0403e4ec44af.jpg",
+            "Shoulder Press": "images/3a5274aef48d.jpg",
+            "Bicep Curl Cable Machine": "images/4e66924ab1c8.jpg",
+            "Bicep Concentration Curl": "images/1ba529b017ef.png",
+            "Seated Bicep Curl": "images/791d090783f9.jpg",
+            "Triceps Extension Sitting": "images/d11e6d13abc6.jfif",
+            "Triceps Extension": "images/d4caae248ed0.jpg",
+            "Lying Triceps Extension on the floor": "images/fa241666c635.jpg"
+        };
+        const muscleWikiVideos = {
+            "Walking Lunges": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/lunge-walking?model=m" }
+            ],
+            "Reverse Lunges": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-reverse-lunge?model=m" }
+            ],
+            "Static Lunges": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/forward-lunges?model=m" }
+            ],
+            "Smith Machine Squat": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/smith-machine-squat?model=m" }
+            ],
+            "Squat": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-goblet-squat?model=m" }
+            ],
+            "Bench Squat": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-box-squat?model=m" }
+            ],
+            "Romanian Deadlift": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-romanian-deadlift?model=m" }
+            ],
+            "Romanian Deadlift against bench": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-romanian-deadlift?model=m" }
+            ],
+            "Deadlift from rack": [
+                { label: "MuscleWiki video (rack pull)", url: "https://musclewiki.com/exercise/barbell-rack-pull?model=m" }
+            ],
+            "Leg Press Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/machine-horizontal-leg-press?model=m" }
+            ],
+            "Leg Extension Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/machine-leg-extension?model=m" }
+            ],
+            "Seated Leg Curl Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/seated-leg-curl?model=m" }
+            ],
+            "Chest Press Smith Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/smith-machine-bench-press?model=m" }
+            ],
+            "Chest Press": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-bench-press?model=m" }
+            ],
+            "Chest Press Floor": [
+                { label: "MuscleWiki video (bench press)", url: "https://musclewiki.com/exercise/dumbbell-bench-press?model=m" }
+            ],
+            "Chest Fly": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-chest-fly?model=m" }
+            ],
+            "Chest Fly Floor": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-chest-fly?model=m" }
+            ],
+            "Pectoral Fly Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/machine-pec-fly?model=m" }
+            ],
+            "Row against the bench": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-row-bilateral?model=m" }
+            ],
+            "One arm row": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-single-arm-row?model=m" }
+            ],
+            "Row Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/machine-seated-cable-row?model=m" }
+            ],
+            "Pulldown Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/machine-pulldown?model=m" }
+            ],
+            "Pullover Cable": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/cable-rope-pullover?model=m" }
+            ],
+            "Pullover": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-pullover?model=m" }
+            ],
+            "Pullover on the floor": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-pullover?model=m" }
+            ],
+            "Shoulder Press": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-seated-overhead-press?model=m" }
+            ],
+            "Reverse fly head against bench": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-head-on-bench-rear-delt-fly?model=m" }
+            ],
+            "Reverse fly seated": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-seated-rear-delt-fly?model=m" }
+            ],
+            "Rear Deltoid Machine": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/machine-reverse-fly?model=m" }
+            ],
+            "Side and Front raises": [
+                { label: "Side-raise video", url: "https://musclewiki.com/exercise/dumbbell-lateral-raise?model=m" },
+                { label: "Front-raise video", url: "https://musclewiki.com/exercise/dumbbell-front-raise?model=m" }
+            ],
+            "Side and Front raises against wall": [
+                { label: "Side-raise video", url: "https://musclewiki.com/exercise/dumbbell-lateral-raise?model=m" },
+                { label: "Front-raise video", url: "https://musclewiki.com/exercise/dumbbell-front-raise?model=m" }
+            ],
+            "Bicep Curl Cable Machine": [
+                { label: "MuscleWiki video (bicep curl)", url: "https://musclewiki.com/exercise/machine-bicep-curl?model=m" }
+            ],
+            "Bicep Concentration Curl": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-concentration-curl?model=m" }
+            ],
+            "Seated Bicep Curl": [
+                { label: "MuscleWiki video (bicep curl)", url: "https://musclewiki.com/exercise/dumbbell-incline-reverse-curl?model=m" }
+            ],
+            "Triceps Extension Sitting": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-seated-overhead-tricep-extension?model=m" }
+            ],
+            "Triceps Extension": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-skullcrusher?model=m" }
+            ],
+            "Lying Triceps Extension on the floor": [
+                { label: "MuscleWiki video", url: "https://musclewiki.com/exercise/dumbbell-skullcrusher?model=m" }
+            ]
+        };
+        const muscleCollections = [
+            ["Abdominals", "abdominals"],
+            ["Anterior Deltoid", "anterior-deltoid"],
+            ["Biceps", "biceps"],
+            ["Calves", "calves"],
+            ["Chest", "chest"],
+            ["Feet", "feet"],
+            ["Forearms", "forearms"],
+            ["Front Shoulders", "front-shoulders"],
+            ["Gastrocnemius", "gastrocnemius"],
+            ["Glutes", "glutes"],
+            ["Gluteus Maximus", "gluteus-maximus"],
+            ["Gluteus Medius", "gluteus-medius"],
+            ["Groin", "groin"],
+            ["Hamstrings", "hamstrings"],
+            ["Hands", "hands"],
+            ["Inner Quadriceps", "inner-quadricep"],
+            ["Inner Thigh", "inner-thigh"],
+            ["Lateral Deltoid", "lateral-deltoid"],
+            ["Lateral Hamstrings", "lateral-hamstrings"],
+            ["Lateral Head Triceps", "lateral-head-triceps"],
+            ["Lats", "lats"],
+            ["Long Head Bicep", "long-head-bicep"],
+            ["Long Head Tricep", "long-head-triceps"],
+            ["Lower Abdominals", "lower-abdominals"],
+            ["Lower Traps", "lower-trapezius"],
+            ["Lower back", "lowerback"],
+            ["Medial Hamstrings", "medial-hamstrings"],
+            ["Medial Head Triceps", "medial-head-triceps"],
+            ["Mid and Lower Chest", "mid-lower-pectoralis"],
+            ["Neck", "neck"],
+            ["Obliques", "obliques"],
+            ["Outer Quadricep", "outer-quadricep"],
+            ["Posterior Deltoid", "posterior-deltoid"],
+            ["Quads", "quads"],
+            ["Rear Shoulders", "rear-shoulders"],
+            ["Rectus Femoris", "rectus-femoris"],
+            ["Short Head Bicep", "short-head-bicep"],
+            ["Shoulders", "shoulders"],
+            ["Soleus", "soleus"],
+            ["Tibialis", "tibialis"],
+            ["Traps", "traps"],
+            ["Traps (mid-back)", "traps-middle"],
+            ["Triceps", "triceps"],
+            ["Upper Abdominals", "upper-abdominals"],
+            ["Upper Pectoralis", "upper-pectoralis"],
+            ["Upper Traps", "upper-trapezius"],
+            ["Wrist Extensors", "wrist-extensors"],
+            ["Wrist Flexors", "wrist-flexors"]
+        ];
+
+        const searchInput = document.getElementById("exercise-search");
+        const categoryFilter = document.getElementById("category-filter");
+        const exerciseList = document.getElementById("exercise-list");
+        const resultCount = document.getElementById("result-count");
+        const emptyMessage = document.getElementById("empty-message");
+        const muscleLibraryLinks = document.getElementById("muscle-library-links");
+
+        muscleCollections.forEach(function (muscle) {
+            const link = document.createElement("a");
+            link.href = "https://musclewiki.com/exercises/" + muscle[1];
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = muscle[0];
+            muscleLibraryLinks.append(link);
+        });
+
+        function matchesGroup(exercise, group) {
+            return group.matches.some(function (match) {
+                return exercise.toLocaleLowerCase().includes(match.toLocaleLowerCase());
+            });
+        }
+
+        function renderExercises() {
+            const query = searchInput.value.trim().toLocaleLowerCase();
+            const targetGroup = categoryFilter.value;
+            exerciseList.replaceChildren();
+            const cards = [];
+
+            exerciseGroups.forEach(function (group) {
+                if (targetGroup && !group.targetGroups.includes(targetGroup)) {
+                    return;
+                }
+
+                const variations = new Map();
+                programmes.forEach(function (programme) {
+                    programme.exercises.forEach(function (exercise) {
+                        if (!matchesGroup(exercise[0], group)) {
+                            return;
+                        }
+                        if (!variations.has(exercise[0])) {
+                            variations.set(exercise[0], []);
+                        }
+                        variations.get(exercise[0]).push({
+                            reps: exercise[1],
+                            rest: exercise[3]
+                        });
+                    });
+                });
+
+                variations.forEach(function (records, name) {
+                    const searchableText = (group.name + " " + name + " " +
+                        group.targetGroups.join(" ") + " " + group.muscles.join(" ") + " " +
+                        group.weightRange).toLocaleLowerCase();
+                    if (query && !searchableText.includes(query)) {
+                        return;
+                    }
+
+                    const card = document.createElement("article");
+                    card.className = "exercise-card";
+                    const photoPath = exercisePhotos[name];
+                    if (photoPath) {
+                        const image = document.createElement("img");
+                        image.className = "exercise-photo";
+                        image.src = photoPath;
+                        image.alt = name + " exercise example";
+                        image.loading = "lazy";
+                        card.append(image);
+                    }
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = name;
+                    const muscleList = document.createElement("p");
+                    muscleList.className = "target-muscles";
+                    const targetLabel = document.createElement("strong");
+                    targetLabel.textContent = "Targets: ";
+                    muscleList.append(targetLabel);
+                    group.muscles.forEach(function (muscle, index) {
+                        if (index > 0) {
+                            muscleList.append(document.createTextNode(", "));
+                        }
+                        const tag = document.createElement("span");
+                        tag.className = "muscle-tag";
+                        tag.textContent = muscle;
+                        muscleList.append(tag);
+                    });
+                    const details = document.createElement("dl");
+                    details.className = "exercise-details";
+
+                    const reps = Array.from(new Set(records.map(function (record) {
+                        return record.reps;
+                    }))).sort(function (first, second) {
+                        return first - second;
+                    });
+                    const repRange = reps.length === 1
+                        ? String(reps[0])
+                        : reps[0] + "–" + reps[reps.length - 1];
+                    const restValues = Array.from(new Set(records.map(function (record) {
+                        return record.rest;
+                    })));
+                    [
+                        ["Sets × reps", "2 × " + repRange],
+                        ["Weight range", group.weightRange],
+                        ["Rest", restValues.join(" / ")]
+                    ].forEach(function (detail) {
+                        const row = document.createElement("div");
+                        const label = document.createElement("dt");
+                        label.textContent = detail[0];
+                        const value = document.createElement("dd");
+                        value.textContent = detail[1];
+                        row.append(label, value);
+                        details.append(row);
+                    });
+
+                    card.append(heading, muscleList, details);
+                    const videoLinks = document.createElement("div");
+                    videoLinks.className = "musclewiki-links";
+                    muscleWikiVideos[name].forEach(function (video) {
+                        const link = document.createElement("a");
+                        link.href = video.url;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.textContent = video.label;
+                        videoLinks.append(link);
+                    });
+                    card.append(videoLinks);
+                    cards.push(card);
+                });
+            });
+
+            const cardGrid = document.createElement("div");
+            cardGrid.className = "exercise-cards";
+            cardGrid.append.apply(cardGrid, cards);
+            exerciseList.append(cardGrid);
+
+            resultCount.textContent = cards.length + " " +
+                (cards.length === 1 ? "exercise" : "exercises") + " shown.";
+            emptyMessage.hidden = cards.length !== 0;
+        }
+
+        searchInput.addEventListener("input", renderExercises);
+        categoryFilter.addEventListener("change", renderExercises);
+        renderExercises();
+    </script>
+</body>
+</html>
